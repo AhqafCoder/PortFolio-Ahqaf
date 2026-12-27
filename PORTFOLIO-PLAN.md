@@ -52,15 +52,14 @@ Give each project an illustrated cover, one sentence on Ahqaf’s contribution, 
 | 1 | AquaSense | Smart India Hackathon 2025 winner. Explain how the software connects autonomous navigation, hyperspectral water data and cloud analysis. |
 | 2 | [InvertisPrep](https://www.invertisprep.in/) | A working student product and Inverthon winner. Show the journey from finding past papers to practicing with gamified learning. [Source](https://github.com/AhqafCoder/InvertisPrep) |
 | 3 | [Showers Healing](https://showershealing.com/) | Paid work for a London client. Show the scope from interface design through deployment. |
-| 4 | [OpenGeek](https://community.opengeek.in/) | A community platform where recruiters can inspect the authentication and backend work. [Source](https://github.com/AhqafCoder/OPENGEEK) |
 
 Put smaller builds such as CWeb, EZ Code, the AI crop recommender and CRM automation in a compact project index. Keep the drone under **In research** and label its illustration as a concept.
 
 ### About, experience and contact
 
-Pair the [lakeside portrait](public/me.jpg) with a short first-person story. Lead the timeline with EduSphere Technologies and Invertis Incubation Center. Connect skills to the projects where Ahqaf used them. Include his B.Tech at Invertis University, hackathon wins and community work.
+Pair the [lakeside portrait](public/me.jpg) with a short first-person story. Lead the timeline with InvertisPrep and WTFBuilds. Connect skills to the projects where Ahqaf used them. Include his B.Tech at Invertis University, hackathon wins and community work.
 
-> In 2024, I was keeping a multiplayer game server online. A year later, I was working on software that helps measure water quality. Now I’m studying computer science in Bareilly, building products at EduSphere and exploring how a drone can navigate on its own.
+> In 2024, I was keeping a multiplayer game server online. A year later, I was working on software that helps measure water quality. Now I’m studying computer science in Bareilly, leading InvertisPrep and exploring how a drone can navigate on its own.
 
 End with a visible, copyable email address, availability for employment and client projects, GitHub and LinkedIn. Visitors can contact Ahqaf from the header at any point.
 

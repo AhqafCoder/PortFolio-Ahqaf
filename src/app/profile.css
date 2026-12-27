@@ -115,6 +115,35 @@
   color: #1b1510;
   font-size: 1.2rem;
 }
+.company-mark.prep {
+  background: linear-gradient(135deg, #6149d7, #bd347c);
+  font-size: 1.18rem;
+}
+.company-mark.itech {
+  background: #0759aa;
+  font-size: 1.18rem;
+}
+.job-location,
+.prior-role {
+  margin: 8px 0 0 60px;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+.prior-role {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 14px;
+  border-left: 2px solid var(--dash);
+  padding-left: 12px;
+  margin-top: 14px;
+}
+.prior-role strong {
+  color: var(--ink);
+}
+.prior-role small {
+  flex-basis: 100%;
+  font-size: inherit;
+}
 .company {
   flex-wrap: wrap;
   gap: 4px 9px;
@@ -443,4 +472,98 @@
     opacity: 0;
     transform: translateY(-5px);
   }
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  scroll-margin-top: 18px;
+}
+.project-card > p {
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+.project-actions,
+.project-actions a,
+.award-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.project-actions {
+  margin-top: auto;
+  gap: 17px;
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+.project-actions a:hover,
+.project-card summary:hover,
+.awards a:hover {
+  color: var(--accent);
+}
+.project-card summary {
+  justify-content: space-between;
+  margin-top: 14px;
+  padding-top: 11px;
+  border-top: 1px solid var(--line);
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+.preview img {
+  transition: transform 0.45s ease;
+}
+.preview:hover img {
+  transform: translateY(-2px);
+}
+.reel {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+.photo img {
+  transition:
+    filter 0.35s ease,
+    transform 0.35s ease;
+}
+.photo:hover img,
+.photo:focus-visible img {
+  filter: saturate(1);
+  transform: scale(1.025);
+}
+.national-win {
+  padding: clamp(18px, 4vw, 28px);
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      color-mix(in srgb, var(--accent) 15%, transparent),
+      transparent 60%
+    ),
+    var(--panel);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+  border-radius: 14px;
+  margin: 0 0 18px;
+}
+.award-label {
+  color: var(--accent);
+  font: 500 0.75rem var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+  gap: 10px;
+}
+.national-win h3 {
+  margin: 12px 0 6px;
+  font-size: clamp(1.25rem, 4vw, 1.58rem);
+  letter-spacing: -0.04em;
+  line-height: 1.25;
+}
+.national-win p {
+  line-height: 1.7;
+  margin-top: 10px;
+  color: var(--muted);
+}
+.national-win strong,
+.national-win a {
+  color: var(--ink);
+}
+.national-win a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }

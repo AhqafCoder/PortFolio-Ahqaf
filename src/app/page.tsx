@@ -6,6 +6,7 @@ import "./profile.css";
 import Image from "next/image";
 import Link from "next/link";
 import {
+  ArrowUpRight,
   BookOpen,
   Bot,
   ChevronDown,
@@ -18,7 +19,6 @@ import {
   Linkedin,
   Mail,
   MapPin,
-  RadioTower,
   Server,
   Trophy,
   Waves,
@@ -45,7 +45,6 @@ const marks: Record<string, LucideIcon> = {
   minex: Bot,
   prep: BookOpen,
   healing: Flower2,
-  opengeek: RadioTower,
   cweb: Server,
   crop: Leaf,
   ez: CodeXml,
@@ -53,11 +52,19 @@ const marks: Record<string, LucideIcon> = {
 
 function ProjectEntry({ project: p, image }: { image?: string; project: Project }) {
   const Icon = marks[p.id] ?? CodeXml;
+  const highlights: Record<string, string> = {
+    aquasense: "SIH ’25 · Hardware winner",
+    minex: "Robotics · Interactive 3D",
+    prep: "EdTech · 7,000+ users",
+    healing: "Client work · London",
+  };
+  const route = p.id === "aquasense" ? "#awards" : p.id === "minex" ? "/lab?model=minex" : p.live;
+  const label = p.id === "aquasense" ? "View award" : p.id === "minex" ? "Inspect in 3D" : "Visit site";
   return (
     <article className="project-card" id={p.id}>
       <div className="preview">
         <div>
-          <span>{p.tools.split(" · ")[0]}</span>
+          <span>{highlights[p.id] ?? p.tools.split(" · ")[0]}</span>
           <Icon size={15} />
         </div>
         {image ? (
@@ -74,6 +81,18 @@ function ProjectEntry({ project: p, image }: { image?: string; project: Project 
         {p.live && <span>Live</span>}
       </div>
       <p>{p.description}</p>
+      <div className="project-actions">
+        {route && (
+          <a href={route}>
+            {label} <ArrowUpRight size={14} />
+          </a>
+        )}
+        {p.repo && (
+          <a href={SITE.git + "/" + p.repo}>
+            <Github size={14} /> Source
+          </a>
+        )}
+      </div>
       <details className="row">
         <summary>
           Project details <ChevronDown size={16} />
@@ -81,23 +100,7 @@ function ProjectEntry({ project: p, image }: { image?: string; project: Project 
         <div className="story">
           <p>{p.detail}</p>
           <p className="tools">{p.tools}</p>
-          <div className="story-links">
-            {p.live && (
-              <a href={p.live} target="_blank" rel="noreferrer">
-                Visit project
-              </a>
-            )}
-            {p.repo && (
-              <a href={SITE.git + "/" + p.repo} target="_blank" rel="noreferrer">
-                Source code
-              </a>
-            )}
-            {p.id === "minex" && (
-              <Link prefetch={false} href="/lab?model=minex">
-                Inspect in 3D
-              </Link>
-            )}
-          </div>
+          {p.id === "minex" && p.live && <a href={p.live}>Visit MineX</a>}
         </div>
       </details>
     </article>
@@ -106,16 +109,15 @@ function ProjectEntry({ project: p, image }: { image?: string; project: Project 
 
 export default async function Home() {
   const [stats, images] = await Promise.all([getActivity(), media()]);
-  const assets: Record<string, string> = {};
+  const assets: Record<string, string> = { "experience/prep": "/portfolio/experience/prep.jpeg" };
   for (const key of [
     "experience/wtf",
     "experience/invertis",
-    "experience/opengeek",
+    "projects/aquasense",
     "projects/minex",
     "projects/prep",
     "projects/healing",
     "projects/ez",
-    "projects/opengeek",
     "gallery/hackathon",
     "gallery/indipixel",
     "gallery/first-site",
@@ -165,6 +167,7 @@ export default async function Home() {
       const updated = {
         ...old,
         id,
+        location: f.location || old?.location,
         company: f.company || old.company,
         role: f.role || old.role,
         tag: f.tag || old?.tag || "",
@@ -211,12 +214,14 @@ export default async function Home() {
       </header>
       <section className="intro ruled pad" aria-label="Introduction">
         <p>
-          Hey, I’m Ahqaf. I build web apps and software for robots. I founded{" "}
-          <a href={SITE.studio}>WTFBuilds</a>, and I’m currently working on{" "}
+          Hey, I’m Ahqaf. I run <a href="#prep">InvertisPrep</a>, a study platform for 7,000+ students,
+          and build open-source tools at <a href={SITE.studio}>WTFBuilds</a>. I’m also starting a
+          robotics society where students can learn by building autonomous robots for colleges and
+          industry, from water-monitoring boats to mine rovers like{" "}
           <Link prefetch={false} href="/lab?model=minex">
             MineX
           </Link>
-          , a rover that helps teams see inside mines.
+          .
         </p>
         <div className="buttons">
           <Call />
@@ -271,7 +276,9 @@ export default async function Home() {
               {assets["experience/" + job.id] ? (
                 <img src={assets["experience/" + job.id]} loading="lazy" alt="" />
               ) : (
-                <span className={"company-mark " + job.id}>{job.id === "edu" ? "E" : "IP"}</span>
+                <span aria-hidden="true" className={"company-mark " + job.id}>
+                  {job.id === "itech" ? "IU" : job.id === "edu" ? "E" : "IP"}
+                </span>
               )}
               <span className="company">
                 <strong>{job.company}</strong>
@@ -281,9 +288,20 @@ export default async function Home() {
               <span className="period">{job.period}</span>
               <ChevronDown size={17} />
             </summary>
+            {job.location && <p className="job-location">{job.location}</p>}
+            {job.previous && (
+              <div className="prior-role">
+                <strong>{job.previous.role}</strong>
+                <span>{job.previous.period}</span>
+                <small>{job.previous.context}</small>
+              </div>
+            )}
             <ul>
               <li>{job.note}</li>
               {job.extra && <li>{job.extra}</li>}
+              {job.points?.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
             </ul>
             <div className="tags">
               {job.skills.split(" · ").map((skill) => (
@@ -319,14 +337,34 @@ export default async function Home() {
       <Gallery items={gallery} />
       <section id="awards" className="ruled pad content">
         <h2>Recognition</h2>
+        <article className="national-win">
+          <div className="award-label">
+            <Trophy size={17} /> National winner · Hardware
+          </div>
+          <h3>Smart India Hackathon 2025</h3>
+          <p>
+            Our team won <strong>₹1.5 lakh</strong> in the hardware track of India’s national hackathon
+            for <a href="#aquasense">AquaSense</a>. Our autonomous floating robot surveys water for algae
+            and measures microplastic and macroplastic pollution.
+          </p>
+          <p>
+            I worked on autonomous navigation and the software that maps hyperspectral readings to points
+            along the survey route.
+          </p>
+        </article>
         <ul className="awards">
-          {["Smart India Hackathon", "Inverthon", "Techathon"].map((name, i) => (
-            <li key={name}>
-              <Trophy size={17} />
-              <strong>{name}</strong>
-              <span>Winner · {i === 2 ? "2024" : "2025"}</span>
-            </li>
-          ))}
+          <li>
+            <Trophy size={17} />
+            <strong>
+              Inverthon · <a href="#prep">InvertisPrep</a>
+            </strong>
+            <span>Winner · 2025</span>
+          </li>
+          <li>
+            <Trophy size={17} />
+            <strong>Techathon</strong>
+            <span>Winner · 2024</span>
+          </li>
         </ul>
         <p className="community">
           I’ve also co-hosted TEDx at Invertis University, helped organize the INSPIRE Science Bootcamp

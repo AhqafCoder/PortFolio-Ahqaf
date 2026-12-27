@@ -434,7 +434,6 @@ body:has(.shell) {
 .mark.healing {
   --tone: #f3abc6;
 }
-.mark.opengeek,
 .mark.crop {
   --tone: #7cddbb;
 }

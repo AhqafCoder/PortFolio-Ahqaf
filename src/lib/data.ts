@@ -24,7 +24,7 @@ export const projects: Project[] = [
   {
     id: "aquasense",
     name: "AquaSense",
-    description: "Smart India Hackathon 2025 winner",
+    description: "An autonomous floating robot that surveys water for algae, microplastics and macroplastics.",
     detail:
       "I worked on the software that guides a water survey and processes hyperspectral readings as they come in. The team can trace measurements back to the survey route and analyze water quality in the cloud.",
     tools: "Autonomous navigation · IoT · Cloud processing",
@@ -32,7 +32,7 @@ export const projects: Project[] = [
   {
     id: "minex",
     name: "MineX",
-    description: "Autonomous mine rover",
+    description: "A rover that streams video, maps mine tunnels and flags unsafe gas levels.",
     detail:
       "I connected a rover’s camera and environmental sensors to a web console. Operators can view live video, check gas and temperature alerts, and follow a 3D tunnel map. A vision model flags people in the camera feed.",
     tools: "Next.js · FastAPI · YOLOv8 · ESP32",
@@ -42,9 +42,9 @@ export const projects: Project[] = [
   {
     id: "prep",
     name: "InvertisPrep",
-    description: "Exam prep for university students",
+    description: "Past papers and course notes for a community of 7,000+ students.",
     detail:
-      "I helped build a place for Invertis students to find past papers and notes, with game mechanics to keep practice sessions engaging. Our team won Inverthon 2025 with the platform.",
+      "I founded InvertisPrep to give students one place to find study materials. Our team won Inverthon 2025 and is now bringing the platform to Android.",
     tools: "Product development · EdTech",
     live: "https://www.invertisprep.in/",
     repo: "InvertisPrep",
@@ -52,20 +52,11 @@ export const projects: Project[] = [
   {
     id: "healing",
     name: "Showers Healing",
-    description: "Client website · London",
+    description: "A website for a London wellness practice, from interface design to launch.",
     detail:
       "I took this client site from the first interface designs through implementation and deployment for a London-based practice.",
     tools: "UI design · Web development · Deployment",
     live: "https://showershealing.com/",
-  },
-  {
-    id: "opengeek",
-    name: "OpenGeek",
-    description: "Developer community platform",
-    detail:
-      "I built the platform for the OpenGeek developer community, including its responsive interface, authentication system and backend.",
-    tools: "Full-stack development · Authentication",
-    repo: "OPENGEEK",
   },
   {
     id: "cweb",
@@ -95,49 +86,82 @@ export const projects: Project[] = [
   },
 ];
 
-export const experience = [
+type Experience = {
+  id: string;
+  company: string;
+  role: string;
+  tag: string;
+  period: string;
+  location?: string;
+  previous?: { role: string; period: string; context: string };
+  note: string;
+  extra?: string;
+  points?: string[];
+  skills: string;
+  href?: string;
+};
+
+export const experience: Experience[] = [
+  {
+    company: "InvertisPrep",
+    id: "prep",
+    tag: "Full-time",
+    role: "Chief Executive Officer",
+    period: "May 2026 – Present",
+    location: "Bareilly, Uttar Pradesh, India · On-site",
+    previous: {
+      role: "Founder and CTO",
+      period: "May 2025 – May 2026",
+      context: "Self-employed · India · On-site",
+    },
+    note: "I founded InvertisPrep to make past papers and course notes easier to find. More than 7,000 students now use the platform.",
+    points: [
+      "We’re building a student team to manage the platform and keep study materials up to date.",
+      "We’re developing Android apps so students can study on their phones.",
+      "For V3, we’re planning stronger access controls and a more scalable backend, with Redis caching to reduce repeat database queries during exam season.",
+    ],
+    skills: "System design · Android · Application security · Community management",
+    href: "https://www.invertisprep.in/",
+  },
   {
     company: "WTFBuilds",
     id: "wtf",
-    tag: "Open source",
-    skills: "Open source · Robotics · Web development",
-    extra:
-      "I started WTFBuilds to share projects as they take shape, from early experiments to working demos.",
+    tag: "Full-time",
     role: "Founder",
-    period: "2026 – Present",
+    period: "Nov 2026 – Present",
+    location: "India · Hybrid",
+    skills: "Open source · Robotics · Web development",
     href: SITE.studio,
-    note: "I build open-source tools, student products and robotics projects in public.",
+    note: "I started WTFBuilds to share open-source tools, student projects and robotics experiments as I build them.",
+  },
+  {
+    company: "Invertis Innovation and Incubation",
+    id: "invertis",
+    tag: "Full-time",
+    role: "Software Engineer",
+    period: "Oct 2025 – Nov 2026",
+    location: "Bareilly, Uttar Pradesh, India · On-site",
+    skills: "Prototyping · Product engineering · Communication · Leadership",
+    note: "I helped startup teams test their prototypes and turn them into software they could deploy and maintain.",
   },
   {
     company: "EduSphere Technologies",
     id: "edu",
     tag: "Startup",
-    skills: "Full-stack development · EdTech",
-    extra:
-      "I help shape new features as the platform grows, working across the interface and the backend.",
     role: "Full-stack Developer",
-    period: "Feb 2026 – Present",
-    note: "I work across the stack on an early-stage education product.",
+    period: "Feb – Jul 2026 · 6 months",
+    skills: "Full-stack development · EdTech",
+    note: "I built features across the interface and backend of an early-stage education product.",
   },
   {
-    company: "Invertis Incubation Center",
-    id: "invertis",
-    tag: "Incubation",
-    skills: "Prototyping · Product engineering",
-    extra: "I work with teams at Invertis to test ideas and refine the first version of their products.",
-    role: "Tech Associate",
-    period: "Oct 2025 – Present",
-    note: "I help startup teams turn their prototypes into software they can deploy and maintain.",
-  },
-  {
-    company: "OpenGeek Tech Community",
-    id: "opengeek",
-    tag: "Community",
-    skills: "Authentication · Responsive UI · Deployment",
-    extra: "I also worked on the main website where developers discover OpenGeek.",
-    role: "Developer",
-    period: "2025",
-    note: "I built and deployed the community platform, from member sign-in to the responsive interface.",
+    company: "Invertis University",
+    id: "itech",
+    tag: "Student club",
+    role: "Active Member | Abhiruchi I-TECH Club",
+    period: "Sep 2024 – Jan 2025",
+    location: "Bareilly, Uttar Pradesh, India · On-site",
+    skills: "Event management · Teamwork",
+    note: "I helped organize technical events and worked with other club members on engineering projects.",
   },
   {
     company: "IndiPixel",

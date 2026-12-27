@@ -32,7 +32,7 @@ Set CLOUDINARY_URL in the ignored .env.local file using the Cloudinary API key p
 The page reads public image IDs under `portfolio/` and revalidates after five minutes on request. Use these exact public ID prefixes even if your Media Library has dynamic folders enabled. The existing local assets remain available as fallbacks.
 
 - `portfolio/profile` replaces the portrait.
-- `portfolio/experience/<id>` replaces a logo. Existing IDs are wtf, edu, invertis, opengeek and indi. Cloudinary contextual metadata can override company, role, tag, period, note, extra, skills and href. A new entry needs company, role, period, note and skills. Separate skills with “ · ”.
+- `portfolio/experience/<id>` replaces a logo. Existing IDs are prep, wtf, invertis, edu, itech and indi. Cloudinary contextual metadata can override company, role, tag, period, location, note, extra, skills and href. A new entry needs company, role, period, note and skills. Separate skills with “ · ”.
 - `portfolio/projects/<id>` replaces an illustration. See src/lib/data.ts for IDs. Context keys are name, description, detail, tools, live and repo. Supply the first four to add an entry. Use an HTTPS live URL and an AhqafCoder repository name.
 - `portfolio/gallery/<id>` adds a gallery item. Use the caption context field for its label.
 

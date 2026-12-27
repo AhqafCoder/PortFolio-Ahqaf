@@ -19,8 +19,9 @@ Current focus includes hybrid VTOL drone R&D, startup product development, and p
 
 ## 3. Current Positions and Focus
 
-- Tech Associate at Invertis Incubation Center
-- Full Stack Developer at EduSphere Technologies (startup)
+- Chief Executive Officer at InvertisPrep
+- Founder at WTFBuilds
+- Starting a robotics society where students build autonomous robots for colleges and industry
 - R&D focus: Hybrid VTOL Drone (autonomous flight, AI-based navigation)
 - Open to: freelance, full-time, contract, and remote collaborations
 - Availability note in portfolio: available for work, typically responds within 24 hours
@@ -33,9 +34,20 @@ Current focus includes hybrid VTOL drone R&D, startup product development, and p
 
 ## 5. Work Experience Timeline
 
-### Invertis Incubation Center
-- Role: Tech Associate
-- Period: October 2025 - Present
+### InvertisPrep
+- Chief Executive Officer, full-time, May 2026 - Present (Bareilly, on-site)
+- Founder and CTO, self-employed, May 2025 - May 2026 (India, on-site)
+- Built a study platform for past exam papers and notes with 7,000+ users. Won Inverthon 2025.
+- Building a student team to manage the platform and developing Android apps.
+- Planning V3 improvements to access controls and scalability, including Redis caching.
+- Live: https://www.invertisprep.in/
+
+### WTFBuilds
+- Founder, full-time, November 2026 - Present (India, hybrid)
+
+### Invertis Innovation and Incubation
+- Role: Software Engineer (full-time, Bareilly, on-site)
+- Period: October 2025 - November 2026
 - Highlights:
   - Real-world product development and innovation-focused projects
   - Building scalable, production-ready systems
@@ -43,31 +55,13 @@ Current focus includes hybrid VTOL drone R&D, startup product development, and p
 
 ### EduSphere Technologies
 - Role: Full Stack Developer
-- Period: February 2026 - Present
+- Period: February 2026 - July 2026 (6 months)
 - Highlights:
   - Early-stage product development
   - Building and scaling technology solutions
   - Fast-paced, execution-focused environment
 
-### OpenGeek Tech Community
-- Role: Developer
-- Periods mentioned across files:
-  - Jun 2025 - Present (resume)
-  - Jun 2025 - Sep 2025 (portfolio experience component)
-- Highlights:
-  - Built secure full-stack community platform
-  - Industry-grade UI and responsive design
-  - Production deployment: https://community.opengeek.in/
-
-### InvertisPrep (Inverthon 2025)
-- Role: Product developer / project contributor
-- Period: Apr 2025 - Jul 2025
-- Highlights:
-  - Built student-focused platform for PYQs and notes
-  - Implemented gamified learning
-  - Live: https://www.invertisprep.in/
-
-### Abhiruchi I-TECH Club
+### Abhiruchi I-TECH Club, Invertis University
 - Role: Active member
 - Period: Sep 2024 - Jan 2025
 - Highlights:
@@ -156,8 +150,8 @@ Current focus includes hybrid VTOL drone R&D, startup product development, and p
 
 ## 7. Projects Portfolio (Consolidated)
 
-1. SIH Aquasense Software (2025)
-- Smart India Hackathon-winning software for water quality monitoring
+1. SIH AquaSense (2025)
+- Autonomous floating robot for monitoring algae, microplastics and macroplastics
 - Autonomous navigation + hyperspectral data collection and analysis
 - Tech: IoT, real-time processing, cloud/autonomous systems
 
@@ -166,61 +160,51 @@ Current focus includes hybrid VTOL drone R&D, startup product development, and p
 - Reported metrics: 95% recommendation accuracy, 90% disease detection, 87.5% fertilizer optimization, 92.3% profit prediction
 - Tech: ML, React, Python, TensorFlow
 
-3. OpenGeek Community Platform
-- Developer community platform with secure auth and scalable backend
-- Live: https://community.opengeek.in/
-- Code: https://github.com/AhqafCoder/OPENGEEK
-
-4. OpenGeek Main Site
-- Official community site
-- Live: https://www.opengeek.in/
-- Code: https://github.com/AhqafCoder/OPENGEEK
-
-5. InvertisPrep
+3. InvertisPrep
 - Gamified EdTech platform for PYQs/notes
 - Live: https://www.invertisprep.in/
 - Code: https://github.com/AhqafCoder/InvertisPrep
 
-6. Hostel Management Software (in progress)
+4. Hostel Management Software (in progress)
 - Role-based full-stack hostel operations system
 - Code: https://github.com/AhqafCoder/HMS
 
-7. Healing Website (UK client)
+5. Healing Website (UK client)
 - Paid international client project (London)
 - Complete UI/UX and deployment
 - Live: https://showershealing.com/
 - Code: https://github.com/AhqafCoder/DivineEnergyFlow
 
-8. EZ Code Platform
+6. EZ Code Platform
 - EdTech coding and DSA challenge platform
 - Live: https://ezcode-xi.vercel.app/
 - Code: https://github.com/AhqafCoder/ezcode
 
-9. Portfolio Website
+7. Portfolio Website
 - Personal portfolio
 - Live: https://www.ahqafali.site
 - Code: https://github.com/AhqafCoder/PortFolio-Ahqaf
 
-10. CWeb Server Framework
+8. CWeb Server Framework
 - Lightweight custom HTTP framework
 - Live: https://cweb-7pbz.onrender.com
 - Code: https://github.com/AhqafCoder/CWEB
 
-11. DocSmart
+9. DocSmart
 - Document management system focused on scalable retrieval
 - Code: https://github.com/AhqafCoder/DocSmart
 
-12. IndiPixel Website
+10. IndiPixel Website
 - Gaming community site for Minecraft ecosystem
 - Live: https://www.indipixel.online
 - Code: https://github.com/AhqafCoder/INDIPIXEL
 
-13. WhatsApp CRM Automation
+11. WhatsApp CRM Automation
 - Workflow automation with WhatsApp API + HubSpot using n8n
 
 ## 8. Achievements and Recognition
 
-- Smart India Hackathon (SIH) 2025 Winner
+- Smart India Hackathon (SIH) 2025, national hardware winner with AquaSense, ₹1.5 lakh team prize
 - Inverthon 2025 Winner
 - Techathon 2024 Winner
 - GDG (Google Developer Group) member, New Delhi
@@ -279,19 +263,15 @@ Current focus includes hybrid VTOL drone R&D, startup product development, and p
 - https://www.ahqafali.dev used in metadata and JSON-LD
 - https://www.ahqafali.site used in resume/footer
 
-3. OpenGeek timeline
-- Resume says Jun 2025 - Present
-- Experience component says Jun 2025 - Sep 2025
-
-4. IndiPixel manager timeline
+3. IndiPixel manager timeline
 - Resume says Jun 2024 - Aug 2024
 - Experience component says 2023 - 2024
 
-5. Contact email
+4. Contact email
 - Main email across portfolio/resume: ahqafaliofficial@gmail.com
 - PORTFOLIO_README contact section mentions: ahqaf.dev@gmail.com
 
-6. WhatsApp details in portfolio contact component
+5. WhatsApp details in portfolio contact component
 - Masked placeholder number in UI source
 
 ## 14. Suggested Canonical Profile Block (Ready to Reuse)
@@ -302,7 +282,7 @@ Focus: AI-integrated software, autonomous systems, and scalable product engineer
 Location: India (Bareilly, Uttar Pradesh context in metadata)  
 Education: B.Tech CSE, Invertis University (2024-2028)  
 Key wins: SIH 2025, Inverthon 2025, Techathon 2024  
-Current work: Invertis Incubation Center and EduSphere Technologies  
+Current work: InvertisPrep and WTFBuilds\
 Flagship R&D: Hybrid VTOL Drone (autonomous flight)  
 GitHub: https://github.com/AhqafCoder  
 LinkedIn: https://linkedin.com/in/ahqafali  

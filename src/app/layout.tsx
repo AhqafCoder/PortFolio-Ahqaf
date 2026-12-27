@@ -8,7 +8,7 @@ import { SITE } from "@/lib/data";
 
 const title = "Ahqaf Ali — Full-stack Developer & R&D Engineer";
 const description =
-  "I build web platforms and autonomous systems in Bareilly, India. Explore AquaSense, MineX, my work at WTFBuilds and my hybrid VTOL research.";
+  "I run InvertisPrep, build open-source tools at WTFBuilds and work on autonomous robots in Bareilly, India. Explore AquaSense and MineX.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.site),
@@ -38,7 +38,7 @@ const person = {
   email: "mailto:" + SITE.email,
   url: SITE.site,
   sameAs: [SITE.git, SITE.linkedin],
-  worksFor: ["WTFBuilds", "EduSphere Technologies", "Invertis Incubation Center"].map((name) => ({
+  worksFor: ["InvertisPrep", "WTFBuilds"].map((name) => ({
     "@type": "Organization",
     name,
   })),

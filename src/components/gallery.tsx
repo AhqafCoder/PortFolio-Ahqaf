@@ -1,6 +1,6 @@
 "use client";
-import { useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Maximize2, X, MessageCircle } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Pause, Play, ChevronLeft, ChevronRight, Maximize2, X, MessageCircle } from "lucide-react";
 export function Discord() {
   const [label, set] = useState("Discord");
   return (
@@ -27,22 +27,50 @@ export default function Gallery({ items }: { items: { url: string; caption: stri
   const ref = useRef<HTMLDialogElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const [index, set] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [reduced, setReduced] = useState(true);
+  useEffect(() => {
+    const query = matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReduced(query.matches);
+    sync();
+    query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    const el = track.current;
+    if (!el || paused || reduced) return;
+    let direction = 1;
+    let visible = false;
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+    });
+    observer.observe(el);
+    const timer = window.setInterval(() => {
+      if (
+        !visible ||
+        document.hidden ||
+        ref.current?.open ||
+        el.matches(":hover, :focus-within, :active")
+      )
+        return;
+      const max = el.scrollWidth - el.clientWidth;
+      if (max <= 0) return;
+      if (el.scrollLeft >= max - 2) direction = -1;
+      if (el.scrollLeft <= 2) direction = 1;
+      slide(el, direction);
+    }, 3800);
+    return () => {
+      observer.disconnect();
+      clearInterval(timer);
+    };
+  }, [paused, reduced]);
+
   function step(dir: number) {
     if (ref.current?.open) set((i) => (i + dir + items.length) % items.length);
-    else {
-      const el = track.current!;
-      const max = el.scrollWidth - el.clientWidth;
-      const left = el.scrollLeft;
-      const target =
-        dir > 0 && left >= max - 2
-          ? 0
-          : dir < 0 && left < 2
-            ? max
-            : left + dir * (el.children[0].clientWidth + 14);
-      el.scrollTo({
-        left: target,
-        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
-      });
+    else if (track.current) {
+      setPaused(true);
+      slide(track.current, dir);
     }
   }
   const buttons = (
@@ -58,10 +86,26 @@ export default function Gallery({ items }: { items: { url: string; caption: stri
   return (
     <section id="gallery" className="ruled">
       <div className="section-title pad">
-        <h2>Gallery</h2>
-        <div className="pager">{buttons}</div>
+        <h2>Highlights</h2>
+        <div className="pager">
+          {!reduced && (
+            <button
+              className="icon-button"
+              aria-label={paused ? "Play highlights" : "Pause highlights"}
+              onClick={() => setPaused(!paused)}
+            >
+              {paused ? <Play /> : <Pause />}
+            </button>
+          )}
+          {buttons}
+        </div>
       </div>
-      <div ref={track} className="reel pad" data-lenis-prevent-horizontal>
+      <div
+        ref={track}
+        className="reel pad"
+        onTouchStart={() => setPaused(true)}
+        data-lenis-prevent-horizontal
+      >
         {items.map((item, i) => (
           <button
             key={item.url}
@@ -81,7 +125,7 @@ export default function Gallery({ items }: { items: { url: string; caption: stri
       </div>
       <dialog
         className="lightbox"
-        aria-label="Gallery viewer"
+        aria-label="Highlights viewer"
         ref={ref}
         onClick={(e) => {
           if (e.target === ref.current) ref.current.close();
@@ -102,4 +146,16 @@ export default function Gallery({ items }: { items: { url: string; caption: stri
       </dialog>
     </section>
   );
+}
+
+function slide(el: HTMLDivElement, dir: number) {
+  const max = el.scrollWidth - el.clientWidth;
+  const x = el.scrollLeft;
+  const stride =
+    el.children[0].getBoundingClientRect().width + parseFloat(getComputedStyle(el).columnGap);
+  const next = dir > 0 ? Math.floor((x + 2) / stride) + 1 : Math.ceil((x - 2) / stride) - 1;
+  el.scrollTo({
+    left: dir > 0 && x >= max - 2 ? 0 : dir < 0 && x < 2 ? max : next * stride,
+    behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+  });
 }

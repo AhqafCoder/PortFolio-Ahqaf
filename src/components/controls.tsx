@@ -91,7 +91,7 @@ export default function Controls() {
     { title: "Home", href: "/", icon: House },
     { title: "Selected work", href: "/#work", icon: Folder },
     { title: "Experience", href: "/#experience", icon: FileUser },
-    { title: "Gallery", href: "/#gallery", icon: Images },
+    { title: "Highlights", href: "/#gallery", icon: Images },
     { title: "Awards", href: "/#awards", icon: Trophy },
     { title: "Explore the 3D lab", href: "/lab", icon: FlaskConical },
     { title: "Contact Ahqaf", href: "/#contact", icon: Mail },
